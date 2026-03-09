@@ -1,0 +1,235 @@
+<%-- 
+    Document   : viewQuestions
+    Created on : 6 Mar, 2026, 1:36:32 PM
+    Author     : Raqib
+--%>
+
+<%@page import="java.sql.*"%>
+<%@page import="DB.DBConnection"%>
+
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <title>View Questions</title>
+
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <style>
+
+            body{
+                margin:0;
+                font-family:Arial;
+                background:#f4f6f9;
+            }
+
+            /* Sidebar */
+
+            .sidebar{
+                width:230px;
+                height:100vh;
+                background:#0b2b52;
+                position:fixed;
+                padding-top:20px;
+            }
+
+            .sidebar h2{
+                color:white;
+                text-align:center;
+            }
+
+            .sidebar a{
+                display:block;
+                color:white;
+                padding:12px;
+                text-decoration:none;
+                margin:10px;
+            }
+
+            .sidebar a:hover{
+                background:#153b73;
+            }
+
+            /* Navbar */
+
+            .navbar{
+                margin-left:230px;
+                background:#0b2b52;
+                color:white;
+                padding:15px;
+            }
+
+            /* Main */
+
+            .main{
+                margin-left:230px;
+                padding:40px;
+            }
+
+            /* Table */
+
+            table{
+                width:100%;
+                border-collapse:collapse;
+                background:white;
+            }
+
+            th,td{
+                padding:12px;
+                border:1px solid #ccc;
+                text-align:center;
+            }
+
+            th{
+                background:#0b2b52;
+                color:white;
+            }
+
+            /* Button */
+
+            .delete{
+                background:red;
+                color:white;
+                padding:6px 12px;
+                text-decoration:none;
+            }
+
+            .footer{
+                position:fixed;
+                bottom:0;
+                width:100%;
+                background:#0b2b52;
+                color:white;
+                text-align:center;
+                padding:10px;
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <!-- Sidebar -->
+
+        <div class="sidebar">
+
+            <h2>Admin Panel</h2>
+
+            <a href="adminHome.jsp">
+                <i class="fa fa-home"></i> Dashboard
+            </a>
+
+            <a href="addQuestion.jsp">
+                <i class="fa fa-plus"></i> Add Question
+            </a>
+
+            <a href="viewQuestions.jsp">
+                <i class="fa fa-list"></i> View Questions
+            </a>
+
+            <a href="logout.jsp">
+                <i class="fa fa-sign-out-alt"></i> Logout
+            </a>
+
+        </div>
+
+
+        <!-- Navbar -->
+
+        <div class="navbar">
+
+            <h3>View Questions</h3>
+
+        </div>
+
+
+        <!-- Main -->
+
+        <div class="main">
+
+            <table>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Question</th>
+                    <th>Option1</th>
+                    <th>Option2</th>
+                    <th>Option3</th>
+                    <th>Option4</th>
+                    <th>Answer</th>
+                    <th>Action</th>
+
+                </tr>
+
+                <%
+
+                    try {
+
+                        Connection con = DBConnection.getConnection();
+
+                        Statement st = con.createStatement();
+
+                        ResultSet rs = st.executeQuery("select * from questions");
+
+                        while (rs.next()) {
+
+                %>
+
+                <tr>
+
+                    <td><%=rs.getInt("id")%></td>
+
+                    <td><%=rs.getString("question")%></td>
+
+                    <td><%=rs.getString("option1")%></td>
+
+                    <td><%=rs.getString("option2")%></td>
+
+                    <td><%=rs.getString("option3")%></td>
+
+                    <td><%=rs.getString("option4")%></td>
+
+                    <td><%=rs.getString("answer")%></td>
+
+                    <td>
+
+                        <a class="delete"
+                           href="deleteQuestion?id=<%=rs.getInt("id")%>">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <%
+
+                        }
+
+                    } catch (Exception e) {
+
+                        e.printStackTrace();
+
+                    }
+
+                %>
+
+            </table>
+
+        </div>
+
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            © 2026 Online Exam System | Developed by Raqib Khan
+
+        </div>
+
+    </body>
+</html>
